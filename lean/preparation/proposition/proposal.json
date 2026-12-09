@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $u=\\sum_{j\\ge 0}\\varepsilon_j2^j$ with binary digits $\\varepsilon_j\\in\\{0,1\\}$, define",
+      "id": "binary-digits",
+      "lean_fragment": "def SobolewskiUlasHankelDecreasing.digitSum (u : ℕ) : ℤ :=\n  ((Nat.digits 2 u).sum : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.",
+      "id": "hankel-determinant",
+      "lean_fragment": "def SobolewskiUlasHankelDecreasing.absoluteH (n : ℕ) : ℕ :=\n  let matrix : Matrix (Fin n) (Fin n) ℤ := Matrix.of fun i j =>\n    SobolewskiUlasHankelDecreasing.digitSum (i.val + j.val)\n  Int.natAbs matrix.det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $n_k=\\lceil 2^{k+2}/3\\rceil$ for $k\\ge 0$.",
+      "id": "threshold",
+      "lean_fragment": "def SobolewskiUlasHankelDecreasing.threshold (k : ℕ) : ℕ :=\n  (2 ^ (k + 2) + 2) / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $k\\ge 0$ and all integers $a,b$ with\n$$\n2^{k+1}+1\\le a<b\\le n_{k+1},\n$$",
+      "id": "interval-quantifiers",
+      "lean_fragment": "  ∀ k a b : ℕ,\n    2 ^ (k + 1) + 1 ≤ a →\n    a < b →\n    b ≤ SobolewskiUlasHankelDecreasing.threshold (k + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one has\n$$\n|H(b,1)|<|H(a,1)|.\n$$",
+      "id": "strict-decrease",
+      "lean_fragment": "    SobolewskiUlasHankelDecreasing.absoluteH b <\n      SobolewskiUlasHankelDecreasing.absoluteH a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $t=1$, the determinant is an integer and its absolute value agrees with the modulus of its image in $\\mathbb C$.",
+      "id": "absolute-value",
+      "lean_fragment": "def SobolewskiUlasHankelDecreasing.absoluteH (n : ℕ) : ℕ :=\n  let matrix : Matrix (Fin n) (Fin n) ℤ := Matrix.of fun i j =>\n    SobolewskiUlasHankelDecreasing.digitSum (i.val + j.val)\n  Int.natAbs matrix.det",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-41ba9b37f661365c2ca59d4191686451e96c2132",
+  "reading": {
+    "en": {
+      "contribution": "The target states every strict comparison on each closed decreasing interval using the natural absolute value of an integer determinant.",
+      "credit": "Bartosz Sobolewski and Maciej Ulas posed Conjecture 4.7(2) in arXiv:2607.09376v1, §4.2, page 19. Theorem 4.4 and Proposition 4.5 supply endpoint evaluations.",
+      "motivation": "The authors observed experimentally that magnitudes of Hankel determinants of the ordinary binary digit sum have long monotone stretches.",
+      "statement": "For each nonnegative integer $u=\\sum_{j\\ge 0}\\varepsilon_j2^j$ with binary digits $\\varepsilon_j\\in\\{0,1\\}$, define\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\nPut $n_k=\\lceil 2^{k+2}/3\\rceil$ for $k\\ge 0$. Prove that for every $k\\ge 0$ and all integers $a,b$ with\n$$\n2^{k+1}+1\\le a<b\\le n_{k+1},\n$$\none has\n$$\n|H(b,1)|<|H(a,1)|.\n$$",
+      "title": "Strict decrease of binary digit-sum Hankel determinant magnitudes (Sobolewski–Ulas Conjecture 4.7(2))"
+    },
+    "zh": {
+      "contribution": "目标保留每个闭区间内所有有序整数对的严格比较，以整数行列式绝对值表达参数取一时的模。",
+      "credit": "Bartosz Sobolewski 和 Maciej Ulas 在 arXiv:2607.09376v1 第 4.2 节第 19 页提出猜想 4.7(2)，并在定理 4.4 与命题 4.5 给出相应端点取值。",
+      "motivation": "作者由实验发现普通二进制数位和的 Hankel 行列式绝对值呈现较长的单调区段。本题问每个下降区段是否严格递减。",
+      "statement": "对每个非负整数 $u=\\sum_{j\\ge 0}\\varepsilon_j2^j$，其中 $\\varepsilon_j\\in\\{0,1\\}$ 是二进制数位，定义\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\n对 $k\\ge 0$ 令 $n_k=\\lceil 2^{k+2}/3\\rceil$。证明对每个 $k\\ge 0$ 及满足\n$$\n2^{k+1}+1\\le a<b\\le n_{k+1}\n$$\n的整数 $a,b$，都有\n$$\n|H(b,1)|<|H(a,1)|.\n$$",
+      "title": "二进制数位和 Hankel 行列式绝对值的严格递减（Sobolewski–Ulas 猜想 4.7(2)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153802-33C0-SobolewskiUlasConjecture47iiAbsoluteHankelDecrease",
+  "review_scope": {
+    "boundary_cases": "Both endpoints are included. At k equal to zero the interval consists of the single point three. At k equal to one it consists of five and six.",
+    "correspondence": {
+      "conclusion": "The magnitude of H(b,1) is strictly smaller than the magnitude of H(a,1) for every ordered pair in the interval.",
+      "correspondence": "Specializing the weights to one makes the entries integral. The natural quotient defining the threshold equals the ceiling, and Int.natAbs gives the same modulus.",
+      "definitions": "Use powers of t for binary digit weights, a zero-based Hankel matrix indexed by the sum of row and column indices, and the ceiling threshold defined before equation (9).",
+      "hypotheses": "For each nonnegative k, the integers a and b belong to the same closed interval from 2^(k+1)+1 through n_{k+1}, with a strictly smaller than b.",
+      "reviewer": "site-review-aU-jWkTbm8-5_gEYmvSM5km4DBjXzKo9f72-wTTN8sE",
+      "scope": "This target covers Conjecture 4.7(2) across all its integer intervals. Item (1) poses the increasing statement. The record-maximum formula follows the two items.",
+      "source_statement": "The target is the second numbered item of Conjecture 4.7, page 19 of arXiv:2607.09376v1, with definitions on pages 3 and 17."
+    },
+    "dependencies": "The Mathlib imports supply binary digits and the matrix determinant. The domain correspondence uses the integer embedding and the threshold correspondence uses natural division.",
+    "domains": "The inputs to the digit sum are nonnegative integers, and determinant sizes are positive. The lower bound at least three lets Lean quantify both indices as natural numbers.",
+    "nonvacuity": "At k equal to one, a equal to five and b equal to six satisfy the premises. The paper’s initial values illustrate the direction of the comparison.",
+    "preparer": "site-publication-41ba9b37f661365c2ca59d4191686451e96c2132",
+    "reviewer": "site-review-aU-jWkTbm8-5_gEYmvSM5km4DBjXzKo9f72-wTTN8sE",
+    "source_sha256": "f56b6e7655331090eadb0636164faf6cfd3628563792800434ec1b8adc5ddc2a",
+    "target_digest": "071eec28c5578f914a74540b4c488c2ff2739a2c058928ccc676690ece06a1d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartosz Sobolewski",
+      "Maciej Ulas"
+    ],
+    "locator": "§4.2, p. 19, Conjecture 4.7(2), strict decrease on each interval [2^{k+1}+1, n_{k+1}].",
+    "path": "README.md",
+    "prior_credit": "Theorem 4.4 gives |H(n_{k+1},1)| = k+2 for every k ≥ 0. Proposition 4.5 evaluates H(2^{k+1}+1,1) for k ≥ 1. Theorem 4.2 supplies recurrences for computing individual determinants. The strict comparison throughout every interval is posed as a conjecture, motivated by experimental computations.",
+    "revision": "41ba9b37f661365c2ca59d4191686451e96c2132",
+    "sha256": "f56b6e7655331090eadb0636164faf6cfd3628563792800434ec1b8adc5ddc2a"
+  },
+  "source_digest": "f56b6e7655331090eadb0636164faf6cfd3628563792800434ec1b8adc5ddc2a",
+  "sources": {
+    "README.md": {
+      "sha256": "f56b6e7655331090eadb0636164faf6cfd3628563792800434ec1b8adc5ddc2a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Data.Nat.Digits.Defs\n\n/-- The sum of the binary digits of a nonnegative integer. -/\ndef SobolewskiUlasHankelDecreasing.digitSum (u : ℕ) : ℤ :=\n  ((Nat.digits 2 u).sum : ℤ)\n\n/-- The absolute value of the Hankel determinant at t = 1. -/\ndef SobolewskiUlasHankelDecreasing.absoluteH (n : ℕ) : ℕ :=\n  let matrix : Matrix (Fin n) (Fin n) ℤ := Matrix.of fun i j =>\n    SobolewskiUlasHankelDecreasing.digitSum (i.val + j.val)\n  Int.natAbs matrix.det\n\n/-- The index n_k given by the ceiling of 2^(k+2)/3. -/\ndef SobolewskiUlasHankelDecreasing.threshold (k : ℕ) : ℕ :=\n  (2 ^ (k + 2) + 2) / 3\n\n/-- Sobolewski–Ulas Conjecture 4.7(2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k a b : ℕ,\n    2 ^ (k + 1) + 1 ≤ a →\n    a < b →\n    b ≤ SobolewskiUlasHankelDecreasing.threshold (k + 1) →\n    SobolewskiUlasHankelDecreasing.absoluteH b <\n      SobolewskiUlasHankelDecreasing.absoluteH a\n",
+    "state": "preparing",
+    "target_digest": "071eec28c5578f914a74540b4c488c2ff2739a2c058928ccc676690ece06a1d0"
+  },
+  "target_id": "proposition"
+}
