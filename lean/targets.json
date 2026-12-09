@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153802-33C0-SobolewskiUlasConjecture47iiAbsoluteHankelDecrease",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $u=\\sum_{j\\ge 0}\\varepsilon_j2^j$ with binary digits $\\varepsilon_j\\in\\{0,1\\}$, define\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\nPut $n_k=\\lceil 2^{k+2}/3\\rceil$ for $k\\ge 0$. Prove that for every $k\\ge 0$ and all integers $a,b$ with\n$$\n2^{k+1}+1\\le a<b\\le n_{k+1},\n$$\none has\n$$\n|H(b,1)|<|H(a,1)|.\n$$",
+          "title": "Strict decrease of binary digit-sum Hankel determinant magnitudes (Sobolewski–Ulas Conjecture 4.7(2))",
+          "value": "The conjecture would determine the order of the determinant magnitudes throughout every interval from $2^{k+1}+1$ to $n_{k+1}$. The paper gives explicit evaluations at both endpoints."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $u=\\sum_{j\\ge 0}\\varepsilon_j2^j$，其中 $\\varepsilon_j\\in\\{0,1\\}$ 是二进制数位，定义\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_j t^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.\n$$\n对 $k\\ge 0$ 令 $n_k=\\lceil 2^{k+2}/3\\rceil$。证明对每个 $k\\ge 0$ 及满足\n$$\n2^{k+1}+1\\le a<b\\le n_{k+1}\n$$\n的整数 $a,b$，都有\n$$\n|H(b,1)|<|H(a,1)|.\n$$",
+          "title": "二进制数位和 Hankel 行列式绝对值的严格递减（Sobolewski–Ulas 猜想 4.7(2)）",
+          "value": "原文给出了区间两端的显式取值。该猜想若成立，将确定从 $2^{k+1}+1$ 到 $n_{k+1}$ 的每个区间内所有行列式绝对值的大小顺序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "§4.2, p. 19, Conjecture 4.7(2), strict decrease on each interval [2^{k+1}+1, n_{k+1}].",
+        "path": "README.md",
+        "prior_credit": "Theorem 4.4 gives |H(n_{k+1},1)| = k+2 for every k ≥ 0. Proposition 4.5 evaluates H(2^{k+1}+1,1) for k ≥ 1. Theorem 4.2 supplies recurrences for computing individual determinants. The strict comparison throughout every interval is posed as a conjecture, motivated by experimental computations.",
+        "revision": "41ba9b37f661365c2ca59d4191686451e96c2132",
+        "sha256": "f56b6e7655331090eadb0636164faf6cfd3628563792800434ec1b8adc5ddc2a"
+      },
+      "state": "preparing",
+      "target_digest": "071eec28c5578f914a74540b4c488c2ff2739a2c058928ccc676690ece06a1d0"
+    }
+  }
 }
