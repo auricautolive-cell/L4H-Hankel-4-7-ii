@@ -24,6 +24,30 @@
           "value": "原文给出了区间两端的显式取值。该猜想若成立，将确定从 $2^{k+1}+1$ 到 $n_{k+1}$ 的每个区间内所有行列式绝对值的大小顺序。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints are included. At k equal to zero the interval consists of the single point three. At k equal to one it consists of five and six.",
+        "correspondence": {
+          "conclusion": "The magnitude of H(b,1) is strictly smaller than the magnitude of H(a,1) for every ordered pair in the interval.",
+          "correspondence": "Specializing the weights to one makes the entries integral. The natural quotient defining the threshold equals the ceiling, and Int.natAbs gives the same modulus.",
+          "definitions": "Use powers of t for binary digit weights, a zero-based Hankel matrix indexed by the sum of row and column indices, and the ceiling threshold defined before equation (9).",
+          "hypotheses": "For each nonnegative k, the integers a and b belong to the same closed interval from 2^(k+1)+1 through n_{k+1}, with a strictly smaller than b.",
+          "reviewer": "site-review-aU-jWkTbm8-5_gEYmvSM5km4DBjXzKo9f72-wTTN8sE",
+          "scope": "This target covers Conjecture 4.7(2) across all its integer intervals. Item (1) poses the increasing statement. The record-maximum formula follows the two items.",
+          "source_statement": "The target is the second numbered item of Conjecture 4.7, page 19 of arXiv:2607.09376v1, with definitions on pages 3 and 17."
+        },
+        "dependencies": "The Mathlib imports supply binary digits and the matrix determinant. The domain correspondence uses the integer embedding and the threshold correspondence uses natural division.",
+        "domains": "The inputs to the digit sum are nonnegative integers, and determinant sizes are positive. The lower bound at least three lets Lean quantify both indices as natural numbers.",
+        "evidence": {
+          "audit_sha256": "bee0bd22e450f830078abf9325fc91c86d78cf407a8f17e60dd1fc375a1a1eb7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d80a53917b4d6e1a4aa1a5ae6b7e4c48feabff3b10d1eb3b71abb3e9a5eb9c10"
+        },
+        "nonvacuity": "At k equal to one, a equal to five and b equal to six satisfy the premises. The paper’s initial values illustrate the direction of the comparison.",
+        "preparer": "site-publication-41ba9b37f661365c2ca59d4191686451e96c2132",
+        "reviewer": "site-review-aU-jWkTbm8-5_gEYmvSM5km4DBjXzKo9f72-wTTN8sE",
+        "source_sha256": "f56b6e7655331090eadb0636164faf6cfd3628563792800434ec1b8adc5ddc2a",
+        "target_digest": "071eec28c5578f914a74540b4c488c2ff2739a2c058928ccc676690ece06a1d0"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "41ba9b37f661365c2ca59d4191686451e96c2132",
         "sha256": "f56b6e7655331090eadb0636164faf6cfd3628563792800434ec1b8adc5ddc2a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "071eec28c5578f914a74540b4c488c2ff2739a2c058928ccc676690ece06a1d0"
     }
   }

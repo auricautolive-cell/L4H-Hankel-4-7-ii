@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The digit sum of zero is zero. Removing high-order zeros leaves the sum unchanged.",
+      "clause": "binary-digits",
+      "conclusion": "The sum is cast into the integers and represents the paper’s S(u,1).",
+      "definitions": "Nat.digits with base two lists the binary digits. Its sum equals the sum over the zero-padded expansion.",
+      "dependencies": "Mathlib.Data.Nat.Digits.Defs supplies the digit list. The usual list sum combines the digits.",
+      "hypotheses": "The base is fixed at two and each expansion coefficient is zero or one.",
+      "nonvacuity": "The matrix row and column with index zero use input zero, and positive indices use positive inputs.",
+      "quantifiers": "The definition accepts every nonnegative integer u, including zero.",
+      "scope_and_credit": "Sobolewski and Ulas give the expansion and weighted digit sum in §1.1, page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin n includes index zero and excludes n. The lower bound makes every compared size positive.",
+      "clause": "hankel-determinant",
+      "conclusion": "The integer determinant maps to H(n,1) in the complex numbers. Int.natAbs expresses its modulus as a natural number.",
+      "definitions": "Matrix.of uses the same i+j offset as the paper. The digit sum specializes the weights to powers of one.",
+      "dependencies": "Mathlib supplies Matrix.det over the integers. The determinant sum formula commutes with the embedding into the complex numbers.",
+      "hypotheses": "The paper defines H for positive sizes. The comparisons use sizes at least three and evaluate the parameter at one.",
+      "nonvacuity": "At k equal to one the sizes five and six are eligible and instantiate the determinant definitions.",
+      "quantifiers": "For each relevant size n, both matrix indices vary independently from zero through n minus one.",
+      "scope_and_credit": "The polynomial Hankel definition is from §1.1, page 3. The conjecture calls for its value at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three thresholds are two, three and six. The first decreasing interval is the singleton three.",
+      "clause": "threshold",
+      "conclusion": "The Lean threshold at k is n_k. At k plus one it gives the upper endpoint n_{k+1}.",
+      "definitions": "Writing m as 3q+r with r equal to zero, one or two shows that the natural quotient (m+2)/3 equals the ceiling of m/3.",
+      "dependencies": "The quotient identity uses natural arithmetic. Equation (9) gives an equivalent recurrence for the same index sequence.",
+      "hypotheses": "The numerator m is the power of two with exponent k plus two. The denominator is the positive constant three.",
+      "nonvacuity": "At k equal to one the interval runs from five through six, allowing a strictly ordered pair of indices.",
+      "quantifiers": "The threshold is defined for every natural k. The upper endpoint uses it at k plus one.",
+      "scope_and_credit": "The ceiling definition appears immediately before equation (9) in §4.2, page 17, with n_0 equal to two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are eligible when distinct. At k equal to zero the interval has no strictly ordered pair.",
+      "clause": "interval-quantifiers",
+      "conclusion": "These bounds select exactly the pairs on which strict decrease over the integer points of the interval is asserted.",
+      "definitions": "The lower endpoint is 2^(k+1)+1 and the upper endpoint is the threshold evaluated at k plus one.",
+      "dependencies": "The interval uses the exact threshold defined above and the usual order on natural numbers.",
+      "hypotheses": "Two inclusive inequalities and the strict order a less than b give the three hypotheses. The lower bound forces natural indices.",
+      "nonvacuity": "At k equal to one, the choices a equal to five and b equal to six satisfy every premise.",
+      "quantifiers": "The universal quantifiers range over every nonnegative k and every pair of integer indices in the specified order.",
+      "scope_and_credit": "The interval is the second item of Conjecture 4.7 on page 19. The index starts at zero as defined on page 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the right endpoint when b is the threshold and the left endpoint when a is the lower bound.",
+      "clause": "strict-decrease",
+      "conclusion": "The later index b is on the left of strict less-than. This is exactly strict decrease.",
+      "definitions": "The absoluteH function returns the natural-valued absolute value of the determinant at parameter one.",
+      "dependencies": "The target compares the two Int.natAbs outputs in the natural number order. The paper’s endpoint evaluations provide context.",
+      "hypotheses": "The comparison assumes the two inclusive endpoint bounds and the strict order of the indices.",
+      "nonvacuity": "The paper’s opening sequence gives H(5,1) equal to minus eight and H(6,1) equal to three, illustrating the first two-point interval.",
+      "quantifiers": "Every admissible pair a strictly less than b must satisfy the same strict comparison.",
+      "scope_and_credit": "Sobolewski and Ulas posed this comparison as Conjecture 4.7(2) in §4.2, page 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Int.natAbs covers zero, positive integer determinants and negative integer determinants.",
+      "clause": "absolute-value",
+      "conclusion": "For an embedded integer, complex modulus is the integer absolute value viewed as a real number. This preserves strict comparisons.",
+      "definitions": "At t equal to one, the entries are integral. Their integer determinant maps to the same determinant over the complex numbers.",
+      "dependencies": "The correspondence uses determinant compatibility with a ring homomorphism and the complex modulus of an embedded integer.",
+      "hypotheses": "Specialization to one uses the digit-sum formula and the natural ring embedding of the integers into the complex numbers.",
+      "nonvacuity": "The initial list includes H(5,1) equal to minus eight. Taking its magnitude matters for the first strict comparison.",
+      "quantifiers": "The integer and complex determinant values correspond at each size used on either side of the comparison.",
+      "scope_and_credit": "The weight domain comes from §1.1, page 3. The magnitudes are the subject of Conjecture 4.7 on page 19.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d80a53917b4d6e1a4aa1a5ae6b7e4c48feabff3b10d1eb3b71abb3e9a5eb9c10",
+  "repository": "lean4human/L4H-20261209-153802-33C0-SobolewskiUlasConjecture47iiAbsoluteHankelDecrease",
+  "reviewer_operation": "site-review-aU-jWkTbm8-5_gEYmvSM5km4DBjXzKo9f72-wTTN8sE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses account for binary inputs, the Hankel determinant at parameter one, the ceiling threshold, the universal integer interval hypotheses, strict decrease, and agreement of integer absolute value with complex modulus. Together they account for every mathematical obligation of Conjecture 4.7(2) in the exact frozen README and Lean text.",
+  "source_digest": "f56b6e7655331090eadb0636164faf6cfd3628563792800434ec1b8adc5ddc2a",
+  "target_id": "proposition"
+}
