@@ -8,8 +8,8 @@ open HankelCertificates
 private def hankel (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j => digitSum (i.val + j.val)
 
-private def matrixFromRows (n : ℕ) (rows : Array (Array ℤ)) : Matrix (Fin n) (Fin n) ℤ :=
-  Matrix.of fun i j => (rows[i.val]?.getD #[])[j.val]?.getD 0
+private def matrixFromRows (n : ℕ) (rows : List (List ℤ)) : Matrix (Fin n) (Fin n) ℤ :=
+  Matrix.of fun i j => (rows[i.val]?.getD [])[j.val]?.getD 0
 
 private theorem determinant_from_certificate {n : ℕ}
     (A X Y : Matrix (Fin n) (Fin n) ℤ)
